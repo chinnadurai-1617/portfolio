@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chinna Durai — Graphic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0B0B;
+    --bg-soft:#111114;
+    --purple:#7C3AED;
+    --blue:#3B82F6;
+    --cyan:#06B6D4;
+    --white:#F5F5F7;
+    --dim:#9A9AA5;
+    --glass-bg:rgba(255,255,255,0.045);
+    --glass-border:rgba(255,255,255,0.09);
+    --glass-blur:18px;
+    --grad: linear-gradient(120deg,var(--purple),var(--blue) 55%,var(--cyan));
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--white);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+  ::selection{background:var(--purple);color:#fff;}
+
+  h1,h2,h3,h4{font-family:'Sora',sans-serif;}
+
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- Background ambience ---------- */
+  .bg-glow{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(124,58,237,0.16), transparent 40%),
+      radial-gradient(circle at 85% 10%, rgba(59,130,246,0.14), transparent 35%),
+      radial-gradient(circle at 50% 90%, rgba(6,182,212,0.10), transparent 40%);
+  }
+  .noise{
+    position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.025;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  section{position:relative;z-index:1;padding:140px 8vw;}
+  @media(max-width:768px){section{padding:90px 6vw;}}
+
+  .eyebrow{
+    font-size:13px;letter-spacing:4px;text-transform:uppercase;
+    color:var(--cyan);font-weight:600;margin-bottom:14px;display:inline-block;
+  }
+  .section-title{
+    font-size:clamp(28px,4vw,44px);font-weight:700;margin-bottom:50px;
+    letter-spacing:-0.02em;
+  }
+  .grad-text{
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  /* ---------- Glass card ---------- */
+  .glass{
+    background:var(--glass-bg);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(var(--glass-blur));
+    -webkit-backdrop-filter:blur(var(--glass-blur));
+    border-radius:22px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.35);
+    transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s, border-color .5s;
+  }
+  .glass:hover{
+    border-color:rgba(124,58,237,0.4);
+    box-shadow:0 10px 40px rgba(124,58,237,0.18), 0 0 60px rgba(59,130,246,0.08);
+  }
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 8vw;
+    background:rgba(11,11,11,0.55);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    transition:padding .3s;
+  }
+  .logo{
+    font-family:'Sora',sans-serif;font-weight:700;font-size:20px;letter-spacing:1px;
+  }
+  .logo span{color:var(--cyan);}
+  nav ul{display:flex;gap:38px;}
+  nav a{
+    font-size:14px;font-weight:500;color:var(--dim);position:relative;transition:color .3s;
+  }
+  nav a:hover{color:var(--white);}
+  nav a::after{
+    content:'';position:absolute;left:0;bottom:-6px;width:0;height:1px;
+    background:var(--grad);transition:width .3s;
+  }
+  nav a:hover::after{width:100%;}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:60;}
+  .burger span{width:24px;height:2px;background:#fff;border-radius:2px;}
+
+  @media(max-width:860px){
+    nav{position:fixed;top:0;right:-100%;height:100vh;width:70%;max-width:320px;
+      background:rgba(10,10,12,0.97);backdrop-filter:blur(20px);
+      display:flex;align-items:center;transition:right .45s cubic-bezier(.2,.8,.2,1);
+      border-left:1px solid rgba(255,255,255,0.08);}
+    nav.open{right:0;}
+    nav ul{flex-direction:column;gap:28px;padding-left:40px;}
+    .burger{display:flex;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;
+    padding-top:140px;position:relative;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:40px;align-items:center;width:100%;
+  }
+  @media(max-width:960px){.hero-grid{grid-template-columns:1fr;}}
+
+  .hero-eyebrow{
+    font-size:14px;color:var(--dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(48px,8vw,104px);font-weight:800;line-height:0.98;letter-spacing:-0.03em;
+  }
+  .hero h1 .draw-wrap{position:relative;display:inline-block;}
+  .hero-sub{
+    margin-top:26px;font-size:clamp(15px,2vw,19px);color:var(--dim);font-weight:400;max-width:560px;
+    min-height:1.6em;
+  }
+  .hero-tagline{
+    margin-top:18px;font-style:italic;font-size:16px;color:#c9c9d6;max-width:500px;
+    border-left:2px solid var(--purple);padding-left:16px;
+  }
+  .hero-cta{display:flex;gap:18px;margin-top:44px;flex-wrap:wrap;}
+  .btn{
+    padding:15px 32px;border-radius:50px;font-weight:600;font-size:14.5px;
+    cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+    display:inline-flex;align-items:center;gap:8px;border:none;
+  }
+  .btn-primary{
+    background:var(--grad);color:#fff;
+    box-shadow:0 0 0 rgba(124,58,237,0);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(124,58,237,0.4);}
+  .btn-ghost{
+    background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.22);
+  }
+  .btn-ghost:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 0 24px rgba(6,182,212,0.25);}
+
+  /* hero visual */
+  .hero-visual{
+    position:relative;height:520px;
+  }
+  .orbit-ring{
+    position:absolute;border:1px solid rgba(255,255,255,0.08);border-radius:50%;
+    top:50%;left:50%;transform:translate(-50%,-50%);
+  }
+  .orbit-ring.r1{width:340px;height:340px;}
+  .orbit-ring.r2{width:440px;height:440px;border-color:rgba(124,58,237,0.14);}
+  .core-orb{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:180px;height:180px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, rgba(124,58,237,0.55), rgba(6,182,212,0.15) 60%, transparent 75%);
+    filter:blur(2px);
+    animation:pulseOrb 6s ease-in-out infinite;
+  }
+  @keyframes pulseOrb{
+    0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.85;}
+    50%{transform:translate(-50%,-50%) scale(1.12);opacity:1;}
+  }
+  .float-icon{
+    position:absolute;
+    width:64px;height:64px;border-radius:18px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;font-weight:700;font-family:'Sora',sans-serif;
+    background:var(--glass-bg);border:1px solid var(--glass-border);
+    backdrop-filter:blur(10px);
+    animation:floaty 5s ease-in-out infinite;
+  }
+  .float-icon svg{width:28px;height:28px;}
+  @keyframes floaty{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-16px);}
+  }
+  .fi-1{top:6%;left:8%;color:#31C5F4;animation-delay:.2s;}
+  .fi-2{top:14%;right:2%;color:#FF7C00;animation-delay:1s;}
+  .fi-3{bottom:20%;left:0%;color:var(--cyan);animation-delay:1.6s;}
+  .fi-4{bottom:4%;right:14%;color:var(--purple);animation-delay:.6s;}
+  .fi-5{top:46%;left:-2%;color:var(--blue);animation-delay:2.1s;}
+  .fi-6{top:40%;right:-4%;color:#F5D742;animation-delay:2.8s;}
+
+  /* ---------- About ---------- */
+  .about-card{padding:52px;max-width:900px;}
+  .about-card p{color:#cfcfd8;line-height:1.9;font-size:16px;margin-bottom:16px;}
+  .about-card p:last-child{margin-bottom:0;}
+
+  /* ---------- Skills ---------- */
+  .skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:34px;}
+  @media(max-width:800px){.skills-wrap{grid-template-columns:1fr;}}
+  .skill-card{padding:34px;}
+  .skill-card h3{font-size:18px;margin-bottom:26px;color:var(--cyan);letter-spacing:0.5px;}
+  .skill-row{margin-bottom:20px;}
+  .skill-row:last-child{margin-bottom:0;}
+  .skill-row .label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;color:#dcdce3;}
+  .bar-track{height:7px;border-radius:6px;background:rgba(255,255,255,0.08);overflow:hidden;}
+  .bar-fill{
+    height:100%;border-radius:6px;background:var(--grad);width:0%;
+    transition:width 1.4s cubic-bezier(.2,.8,.2,1);
+    box-shadow:0 0 12px rgba(124,58,237,0.5);
+  }
+
+  /* ---------- Education timeline ---------- */
+  .timeline{position:relative;max-width:760px;margin:0 auto;padding-left:38px;}
+  .timeline::before{
+    content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(var(--purple),var(--cyan));
+  }
+  .t-item{position:relative;padding-bottom:38px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-dot{
+    position:absolute;left:-38px;top:4px;width:18px;height:18px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 14px rgba(6,182,212,0.6);
+  }
+  .t-item h3{font-size:20px;margin-bottom:6px;}
+  .t-item p{color:var(--dim);font-size:15px;}
+
+  /* ---------- Certifications ---------- */
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;}
+  .cert-card{padding:32px;display:flex;gap:20px;align-items:flex-start;}
+  .cert-badge{
+    width:52px;height:52px;flex:none;border-radius:14px;background:var(--grad);
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+    box-shadow:0 0 20px rgba(124,58,237,0.4);
+  }
+  .cert-card h3{font-size:17px;margin-bottom:6px;}
+  .cert-card p{color:var(--dim);font-size:14px;}
+
+  /* ---------- Projects ---------- */
+  .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;}
+  .project-card{overflow:hidden;position:relative;cursor:pointer;}
+  .project-thumb{
+    height:220px;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .project-thumb .p-grad{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+  .project-card:hover .p-grad{transform:scale(1.12);}
+  .p1 .p-grad{background:linear-gradient(135deg,#7C3AED,#3B82F6);}
+  .p2 .p-grad{background:linear-gradient(135deg,#3B82F6,#06B6D4);}
+  .p3 .p-grad{background:linear-gradient(135deg,#06B6D4,#7C3AED);}
+  .project-thumb span{position:relative;z-index:2;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;
+    letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.9);text-shadow:0 2px 12px rgba(0,0,0,0.4);}
+  .project-body{padding:28px;}
+  .project-body h3{font-size:19px;margin-bottom:10px;}
+  .project-body p{color:var(--dim);font-size:14.5px;line-height:1.7;margin-bottom:20px;}
+  .view-btn{
+    font-size:13px;font-weight:600;color:var(--cyan);display:inline-flex;align-items:center;gap:6px;
+    transition:gap .3s;
+  }
+  .project-card:hover .view-btn{gap:12px;}
+
+  /* ---------- Process ---------- */
+  .process-track{
+    display:flex;gap:0;overflow-x:auto;padding-bottom:20px;scrollbar-width:thin;
+  }
+  .process-step{
+    flex:1 1 200px;min-width:200px;padding:28px 22px;position:relative;text-align:left;
+    border-right:1px solid rgba(255,255,255,0.08);
+  }
+  .process-step:last-child{border-right:none;}
+  .process-num{
+    font-family:'Sora',sans-serif;font-weight:800;font-size:34px;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    display:block;margin-bottom:14px;
+  }
+  .process-step h3{font-size:17px;margin-bottom:8px;}
+  .process-step p{color:var(--dim);font-size:13.6px;line-height:1.6;}
+
+  /* ---------- Strengths ---------- */
+  .strength-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;}
+  .strength-card{padding:26px;display:flex;align-items:center;gap:16px;}
+  .strength-icon{
+    width:44px;height:44px;flex:none;border-radius:12px;
+    background:rgba(124,58,237,0.14);border:1px solid rgba(124,58,237,0.3);
+    display:flex;align-items:center;justify-content:center;color:var(--cyan);font-size:18px;font-weight:700;
+  }
+  .strength-card p{font-size:14.5px;color:#dcdce3;}
+
+  /* ---------- Contact ---------- */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  @media(max-width:800px){.contact-wrap{grid-template-columns:1fr;}}
+  .contact-info{padding:44px;}
+  .contact-row{display:flex;align-items:center;gap:16px;margin-bottom:26px;}
+  .contact-row:last-of-type{margin-bottom:34px;}
+  .c-icon{
+    width:46px;height:46px;border-radius:12px;background:var(--grad);
+    display:flex;align-items:center;justify-content:center;font-size:18px;flex:none;
+  }
+  .contact-row .lbl{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px;}
+  .contact-row .val{font-size:15.5px;font-weight:500;}
+  .socials{display:flex;gap:14px;}
+  .social-icon{
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--glass-border);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;
+    transition:all .35s;background:var(--glass-bg);
+  }
+  .social-icon:hover{
+    background:var(--grad);transform:translateY(-4px);box-shadow:0 8px 22px rgba(124,58,237,0.4);
+  }
+  .contact-cta{padding:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;}
+  .contact-cta h3{font-size:24px;}
+  .contact-cta p{color:var(--dim);font-size:15px;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:70px 8vw 40px;text-align:center;border-top:1px solid rgba(255,255,255,0.07);position:relative;z-index:1;
+  }
+  footer h3{font-size:22px;margin-bottom:10px;}
+  footer p{color:var(--dim);font-size:14.5px;margin-bottom:6px;}
+  footer .copy{margin-top:26px;font-size:12.5px;color:#555;}
+
+  /* scrollbar */
+  ::-webkit-scrollbar{width:9px;}
+  ::-webkit-scrollbar-track{background:#0B0B0B;}
+  ::-webkit-scrollbar-thumb{background:var(--purple);border-radius:6px;}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;}
+  }
+
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="noise"></div>
+
+<header>
+  <div class="logo">CHINNA<span>.</span>DURAI</div>
+  <nav id="nav">
+    <ul>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#process" class="nav-link">Process</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">Portfolio 2026</div>
+      <h1 id="heroTitle" class="draw-wrap">CHINNA DURAI</h1>
+      <p class="hero-sub" id="typeTarget"></p>
+      <p class="hero-tagline">"Designs that communicate, inspire, and leave a lasting impression."</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Portfolio →</a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      </div>
+    </div>
+
+    <div class="hero-visual" id="heroVisual">
+      <div class="orbit-ring r2"></div>
+      <div class="orbit-ring r1"></div>
+      <div class="core-orb"></div>
+
+      <div class="float-icon fi-1" title="Photoshop">Ps</div>
+      <div class="float-icon fi-2" title="Illustrator">Ai</div>
+      <div class="float-icon fi-3" title="Color Palette">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="1.4" fill="currentColor"/><circle cx="8.5" cy="13" r="1.4" fill="currentColor"/><circle cx="15.5" cy="13" r="1.4" fill="currentColor"/></svg>
+      </div>
+      <div class="float-icon fi-4" title="Pen Tool">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20L14 10M14 10l2-5 5 3-5 2m-5 0l3 3"/><circle cx="14" cy="10" r="1.2" fill="currentColor"/></svg>
+      </div>
+      <div class="float-icon fi-5" title="Typography">Aa</div>
+      <div class="float-icon fi-6" title="Branding">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12l9-9 9 9-9 9-9-9z"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <span class="eyebrow reveal">Who I Am</span>
+  <h2 class="section-title reveal">About <span class="grad-text">Me</span></h2>
+  <div class="glass about-card reveal">
+    <p>Hi, I'm <strong>Chinna Durai</strong>, a passionate Graphic Designer specializing in T-shirt Design, Logo Design, Brand Identity, Posters, Social Media Creatives, and Print Design.</p>
+    <p>I enjoy transforming ideas into visually engaging designs that communicate effectively and leave a lasting impact. My goal is to create creative, modern, and meaningful designs that help brands stand out.</p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <span class="eyebrow reveal">Toolkit</span>
+  <h2 class="section-title reveal">Skills &amp; <span class="grad-text">Software</span></h2>
+  <div class="skills-wrap">
+    <div class="glass skill-card reveal">
+      <h3>Design Software</h3>
+      <div class="skill-row"><div class="label"><span>Adobe Photoshop</span><span>95%</span></div><div class="bar-track"><div class="bar-fill" data-w="95"></div></div></div>
+      <div class="skill-row"><div class="label"><span>Adobe Illustrator</span><span>90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+      <div class="skill-row"><div class="label"><span>Adobe InDesign</span><span>80%</span></div><div class="bar-track"><div class="bar-fill" data-w="80"></div></div></div>
+      <div class="skill-row"><div class="label"><span>Canva</span><span>92%</span></div><div class="bar-track"><div class="bar-fill" data-w="92"></div></div></div>
+    </div>
+    <div class="glass skill-card reveal">
+      <h3>Design Skills</h3>
+      <div class="skill-row"><div class="label"><span>Logo &amp; Brand Identity</span><span>93%</span></div><div class="bar-track"><div class="bar-fill" data-w="93"></div></div></div>
+      <div class="skill-row"><div class="label"><span>Social Media &amp; Poster Design</span><span>90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+      <div class="skill-row"><div class="label"><span>T-Shirt &amp; Print Design</span><span>95%</span></div><div class="bar-track"><div class="bar-fill" data-w="95"></div></div></div>
+      <div class="skill-row"><div class="label"><span>Business Card &amp; Banner Design</span><span>88%</span></div><div class="bar-track"><div class="bar-fill" data-w="88"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <span class="eyebrow reveal">Background</span>
+  <h2 class="section-title reveal">Education</h2>
+  <div class="timeline reveal">
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <h3>Bachelor of Engineering (B.E.)</h3>
+      <p>Electronics and Communication Engineering</p>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <span class="eyebrow reveal">Credentials</span>
+  <h2 class="section-title reveal">Certifications</h2>
+  <div class="cert-grid">
+    <div class="glass cert-card reveal">
+      <div class="cert-badge">🎓</div>
+      <div>
+        <h3>Digital Marketing</h3>
+        <p>30-Day Internship Program</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <span class="eyebrow reveal">Selected Work</span>
+  <h2 class="section-title reveal">Projects</h2>
+  <div class="project-grid">
+    <div class="glass project-card reveal">
+      <div class="project-thumb p1"><div class="p-grad"></div><span>Brand Identity</span></div>
+      <div class="project-body">
+        <h3>Brand Identity Design</h3>
+        <p>Created logo concepts, color palettes, typography systems, and brand guidelines for startup businesses.</p>
+        <a href="#" class="view-btn">View Details →</a>
+      </div>
+    </div>
+    <div class="glass project-card reveal">
+      <div class="project-thumb p2"><div class="p-grad"></div><span>Event Posters</span></div>
+      <div class="project-body">
+        <h3>Event Poster Collection</h3>
+        <p>Designed professional event posters, flyers, and promotional banners for college and local events.</p>
+        <a href="#" class="view-btn">View Details →</a>
+      </div>
+    </div>
+    <div class="glass project-card reveal">
+      <div class="project-thumb p3"><div class="p-grad"></div><span>Branding Kit</span></div>
+      <div class="project-body">
+        <h3>Business Branding Kit</h3>
+        <p>Designed business cards, letterheads, social media templates, and marketing materials for small businesses.</p>
+        <a href="#" class="view-btn">View Details →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <span class="eyebrow reveal">How I Work</span>
+  <h2 class="section-title reveal">Design Process</h2>
+  <div class="glass process-track reveal">
+    <div class="process-step"><span class="process-num">01</span><h3>Research</h3><p>Understand client goals and target audience.</p></div>
+    <div class="process-step"><span class="process-num">02</span><h3>Planning</h3><p>Develop concepts, mood boards, and layout ideas.</p></div>
+    <div class="process-step"><span class="process-num">03</span><h3>Design</h3><p>Create visually attractive and professional graphics.</p></div>
+    <div class="process-step"><span class="process-num">04</span><h3>Revision</h3><p>Refine the design based on client feedback.</p></div>
+    <div class="process-step"><span class="process-num">05</span><h3>Delivery</h3><p>Provide high-quality files ready for print and digital platforms.</p></div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section id="strengths">
+  <span class="eyebrow reveal">Why Work With Me</span>
+  <h2 class="section-title reveal">My Strengths</h2>
+  <div class="strength-grid">
+    <div class="glass strength-card reveal"><div class="strength-icon">✦</div><p>Creative &amp; Modern Design Thinking</p></div>
+    <div class="glass strength-card reveal"><div class="strength-icon">◆</div><p>Strong Attention to Detail</p></div>
+    <div class="glass strength-card reveal"><div class="strength-icon">✓</div><p>Professional Work Quality</p></div>
+    <div class="glass strength-card reveal"><div class="strength-icon">⚡</div><p>Fast Learner and Adaptable</p></div>
+    <div class="glass strength-card reveal"><div class="strength-icon">◎</div><p>Client-Focused Approach</p></div>
+    <div class="glass strength-card reveal"><div class="strength-icon">⌘</div><p>Problem-Solving Mindset</p></div>
+    <div class="glass strength-card reveal"><div class="strength-icon">↑</div><p>Passion for Continuous Learning</p></div>
+    <div class="glass strength-card reveal"><div class="strength-icon">⏱</div><p>Effective Time Management</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="eyebrow reveal">Let's Talk</span>
+  <h2 class="section-title reveal">Contact</h2>
+  <div class="contact-wrap">
+    <div class="glass contact-info reveal">
+      <div class="contact-row">
+        <div class="c-icon">✉</div>
+        <div><div class="lbl">Email</div><div class="val">chinnaduri952@gmail.com</div></div>
+      </div>
+      <div class="contact-row">
+        <div class="c-icon">☎</div>
+        <div><div class="lbl">Phone</div><div class="val">+91 8270407990</div></div>
+      </div>
+      <div class="contact-row">
+        <div class="c-icon">⚲</div>
+        <div><div class="lbl">Location</div><div class="val">Tamil Nadu, India</div></div>
+      </div>
+      <div class="socials">
+        <a href="#" class="social-icon" title="LinkedIn">in</a>
+        <a href="#" class="social-icon" title="Behance">Be</a>
+        <a href="#" class="social-icon" title="Instagram">Ig</a>
+        <a href="#" class="social-icon" title="Dribbble">Dr</a>
+        <a href="#" class="social-icon" title="GitHub">Gh</a>
+      </div>
+    </div>
+    <div class="glass contact-cta reveal">
+      <h3>Have a project in mind?</h3>
+      <p>Whether it's a brand identity, a poster, or a full campaign — let's bring your idea to life with design that stands out.</p>
+      <a href="mailto:chinnaduri952@gmail.com" class="btn btn-primary">Contact Me →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h3>Thank you for taking the time to view my portfolio.</h3>
+  <p>Let's create something amazing together!</p>
+  <p class="copy">Copyright © 2026 CHINNA DURAI</p>
+</footer>
+
+<script>
+  // Mobile nav
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+  document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+
+  // Skill bars animate on view
+  const bars = document.querySelectorAll('.bar-fill');
+  const barIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.style.width = e.target.dataset.w + '%';
+        barIo.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.4});
+  bars.forEach(b => barIo.observe(b));
+
+  // Typing animation on hero subtitle
+  const roles = ["Graphic Designer", "Digital Marketing Enthusiast", "Creative Thinker"];
+  const typeTarget = document.getElementById('typeTarget');
+  let ri=0, ci=0, deleting=false;
+  function typeLoop(){
+    const current = roles[ri];
+    if(!deleting){
+      ci++;
+      typeTarget.textContent = current.slice(0, ci);
+      if(ci === current.length){ deleting = true; setTimeout(typeLoop, 1400); return; }
+    } else {
+      ci--;
+      typeTarget.textContent = current.slice(0, ci);
+      if(ci === 0){ deleting = false; ri = (ri+1)%roles.length; }
+    }
+    setTimeout(typeLoop, deleting ? 35 : 55);
+  }
+  typeLoop();
+
+  // Mouse parallax on hero visual
+  const visual = document.getElementById('heroVisual');
+  document.addEventListener('mousemove', (e) => {
+    if(window.innerWidth < 960) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * 24;
+    const y = (e.clientY / window.innerHeight - 0.5) * 24;
+    visual.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  // Header shrink on scroll
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', () => {
+    header.style.padding = window.scrollY > 40 ? '14px 8vw' : '22px 8vw';
+  });
+</script>
+
+</body>
+</html>
